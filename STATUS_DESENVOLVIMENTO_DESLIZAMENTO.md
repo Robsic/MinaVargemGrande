@@ -17,9 +17,8 @@
    * `SlipZone_Descarga_Cianita`: praça de manobra das 6 pilhas no fundo da Cianita (cota inferior da rampa).
    * `SlipZone_Carga_Rejeito`: pátio de operação da carregadeira LeTourneau L-1850 na Usina.
 3. **Scripts de Automação:**
-   * `sync_slip_zones.py`: gerador e sincronizador paramétrico das zonas usando diretamente `BP_SpeedZone`.
+   * `sync_mina_pico.py`: script unificado que sincroniza os pontaletes (`Pontalete_BP` com compensação de pivô `+40 cm` e tags `SlipZone`/`SlipZone_Road` na Cianita), as 4 zonas `BP_SpeedZone` nas extremidades (2 *Slip* na Cianita + 2 padrão no Sapecado) e as placas de velocidade (`placa_20` e `placa_50` em escala `2,5x`).
    * `export_speed_zones.py`: filtro condicional para ignorar zonas físicas no `.yaml` quando `SpeedLimit <= 0.0`.
-   * `sync_landscape_splines.py`: persistência automática das tags `SlipZone`.
 
 ---
 
