@@ -46,7 +46,7 @@ Projetos Externos Vinculados:
 * **Arquivos Externos (Estágio):** `git@github.com:IagoVilela05/VRMiningExternalFiles.git` (GitHub)
 * **Simulador Unreal Engine 5:**
   * Azure DevOps (Principal): `https://d2023012249@dev.azure.com/d2023012249/MinaVargemGrande/_git/MinaVargemGrande` (branch `development`)
-  * GitHub (Showcase): `git@github.com:Iago-Vilela05/MinaVargemGrande.git` (ou `IagoVilela05/MinaVargemGrande.git`)
+  * GitHub (Showcase): `git@github.com:Robsic/MinaVargemGrande.git`
 
 
 ---
