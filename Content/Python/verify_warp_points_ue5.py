@@ -25,11 +25,11 @@ SIRV_PARAMS_DIR = "/home/simulation-pc/codigos/SIRV-Simulator/sirv_ros_pkgs/sirv
 PATHS = {
     "OP1_SAPECADO": {
         "txt": os.path.join(BASE_MASTER_DIR, "warp_10_pontos_OP1_SAPECADO_2026.txt"),
-        "yaml": os.path.join(SIRV_PARAMS_DIR, "CAT793FSimulator_Pico2026_OP1_Sapecado.yaml"),
+        "yaml": os.path.join(SIRV_PARAMS_DIR, "CAT789DSimulator_Pico2026_OP1_Sapecado.yaml"),
     },
     "OP2_CIANITA": {
         "txt": os.path.join(BASE_MASTER_DIR, "warp_10_pontos_OP2_CIANITA_2026.txt"),
-        "yaml": os.path.join(SIRV_PARAMS_DIR, "CAT793FSimulator_Pico2026_OP2_Cianita.yaml"),
+        "yaml": os.path.join(SIRV_PARAMS_DIR, "CAT789DSimulator_Pico2026_OP2_Cianita.yaml"),
     },
 }
 
@@ -182,7 +182,11 @@ def _spawn_marker(
     if sm_comp and sphere_mesh:
         sm_comp.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
         sm_comp.set_static_mesh(sphere_mesh)
-        sm_comp.set_editor_property("collision_enabled", unreal.CollisionEnabled.NO_COLLISION)
+        try:
+            sm_comp.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+            sphere_actor.set_actor_enable_collision(False)
+        except Exception:
+            pass
 
     text_rot = unreal.Rotator()
     text_rot.roll = 0.0
