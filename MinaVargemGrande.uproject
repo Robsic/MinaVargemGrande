@@ -38,6 +38,10 @@
         {
             "Name": "EditorScriptingUtilities",
             "Enabled": true
+        },
+        {
+            "Name": "nDisplay",
+            "Enabled": true
         }
     ]
 }

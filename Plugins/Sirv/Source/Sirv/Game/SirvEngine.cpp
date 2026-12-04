@@ -16,6 +16,8 @@
 #include "Settings/EpisodeSettings.h"
 
 #include "Runtime/Core/Public/Misc/App.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "PhysicsEngine/PhysicsSettings.h"
 
 #include <thread>
@@ -234,9 +236,11 @@ void FSirvEngineLogic::OnEpisodeSettingsChanged(const FEpisodeSettings &Settings
   if (GEngine && GEngine->GameViewport)
   {
     GEngine->GameViewport->bDisableWorldRendering = Settings.bNoRenderingMode;
-    FVector2D WindowPosition = FVector2D(3840.0f, 0.0f);
-    GEngine->GameViewport->GetWindow()->MoveWindowTo(WindowPosition);
-
+    if (!FParse::Param(FCommandLine::Get(), TEXT("dc_cluster")) && GEngine->GameViewport->GetWindow().IsValid())
+    {
+      FVector2D WindowPosition = FVector2D(3840.0f, 0.0f);
+      GEngine->GameViewport->GetWindow()->MoveWindowTo(WindowPosition);
+    }
   }
 
   USirvEngine_SetFixedDeltaSeconds(Settings.FixedDeltaSeconds);

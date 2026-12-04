@@ -26,6 +26,8 @@
 
 #include "DrawDebugHelpers.h"
 #include "Kismet/KismetSystemLibrary.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 
 //namespace cr = sirv::road;
@@ -147,7 +149,8 @@ void ASirvGameModeBase::BeginPlay()
 
   UE_LOG(LogSirv, Log, TEXT(" ::: ASirvGameModeBase::BeginPlay...  :::::::::::::::::::::::::::::::::::::::: "));
 
-  if(GEngine)
+  const bool bIsNDisplayCluster = FParse::Param(FCommandLine::Get(), TEXT("dc_cluster"));
+  if(GEngine && !bIsNDisplayCluster)
 	{
     UE_LOG(LogSirv, Log, TEXT(" ::: Changing the WINDOWS POSITION... "));
 		UGameUserSettings* MyGameSettings = GEngine->GetGameUserSettings();
@@ -159,6 +162,10 @@ void ASirvGameModeBase::BeginPlay()
 		MyGameSettings->ApplySettings(true);
     UE_LOG(LogSirv, Log, TEXT(" ::: Changed the WINDOWS POSITION... "));
 	}
+  else if (bIsNDisplayCluster)
+  {
+    UE_LOG(LogSirv, Log, TEXT(" ::: nDisplay (-dc_cluster) detected: skipping legacy window reposition in ASirvGameModeBase::BeginPlay."));
+  }
 
   //LoadMapLayer(GameInstance->GetCurrentMapLayer());
   ReadyToRegisterObjects = true;

@@ -3,6 +3,8 @@
 #include "SirvScreenSceneCaptureComponent2D.h"
 
 #include "PlaySceneSlate.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 
 USirvScreenSceneCaptureComponent2D::USirvScreenSceneCaptureComponent2D(const FObjectInitializer& ObjectInitializer)
   : Super(ObjectInitializer)
@@ -27,6 +29,16 @@ USirvScreenSceneCaptureComponent2D::~USirvScreenSceneCaptureComponent2D()
  void USirvScreenSceneCaptureComponent2D::BeginPlay()
 {
 	Super::BeginPlay();
+
+	if (FParse::Param(FCommandLine::Get(), TEXT("dc_cluster")))
+	{
+		UE_LOG(LogTemp, Log, TEXT("nDisplay (-dc_cluster) active: disabling legacy USirvScreenSceneCaptureComponent2D (%s) and PlaySceneSlate."), *monitor);
+		bCaptureEveryFrame = false;
+		bCaptureOnMovement = false;
+		SetComponentTickEnabled(false);
+		Deactivate();
+		return;
+	}
 
 	//PlaySceneSlate = MakeShareable(new FPlaySceneSlate());
 	FPlaySceneSlate::Initialize();
@@ -86,7 +98,10 @@ void USirvScreenSceneCaptureComponent2D::EndPlay(const EEndPlayReason::Type EndP
   UE_LOG(LogTemp, Warning, TEXT("::::::::::::::::::: USirvScreenSceneCaptureComponent2D EndPlay...") );
 
 
-  FPlaySceneSlate::Shutdown();
+  if (!FParse::Param(FCommandLine::Get(), TEXT("dc_cluster")))
+  {
+    FPlaySceneSlate::Shutdown();
+  }
 
 //   if ((PlaySceneSlate != nullptr) && (EndPlayReason != EEndPlayReason::EndPlayInEditor))
 //   {
