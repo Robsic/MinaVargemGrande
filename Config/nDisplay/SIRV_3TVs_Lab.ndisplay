@@ -26,32 +26,32 @@
 				"hinge_left": {
 					"parentId": "rig_origin",
 					"location": {
-						"x": 120.0,
-						"y": -62.4,
+						"x": 115.0,
+						"y": -67.75,
 						"z": 0.0
 					},
 					"rotation": {
 						"pitch": 0.0,
-						"yaw": -45.0,
+						"yaw": -70.2,
 						"roll": 0.0
 					}
 				},
 				"hinge_right": {
 					"parentId": "rig_origin",
 					"location": {
-						"x": 120.0,
-						"y": 62.4,
+						"x": 115.0,
+						"y": 67.75,
 						"z": 0.0
 					},
 					"rotation": {
 						"pitch": 0.0,
-						"yaw": 45.0,
+						"yaw": 70.2,
 						"roll": 0.0
 					}
 				}
 			},
 			"cameras": {
-				"DefaultViewPoint": {
+				"SIRV_ViewPoint": {
 					"interpupillaryDistance": 6.4,
 					"swapEyes": false,
 					"stereoOffset": "none",
@@ -71,12 +71,12 @@
 			"screens": {
 				"screen_center": {
 					"size": {
-						"width": 121.8,
-						"height": 68.5
+						"width": 132.8,
+						"height": 74.7
 					},
 					"parentId": "rig_origin",
 					"location": {
-						"x": 120.0,
+						"x": 115.0,
 						"y": 0.0,
 						"z": 0.0
 					},
@@ -88,13 +88,13 @@
 				},
 				"screen_left": {
 					"size": {
-						"width": 121.8,
-						"height": 68.5
+						"width": 132.8,
+						"height": 74.7
 					},
 					"parentId": "hinge_left",
 					"location": {
 						"x": 0.0,
-						"y": -62.4,
+						"y": -67.75,
 						"z": 0.0
 					},
 					"rotation": {
@@ -105,13 +105,13 @@
 				},
 				"screen_right": {
 					"size": {
-						"width": 121.8,
-						"height": 68.5
+						"width": 132.8,
+						"height": 74.7
 					},
 					"parentId": "hinge_right",
 					"location": {
 						"x": 0.0,
-						"y": 62.4,
+						"y": 67.75,
 						"z": 0.0
 					},
 					"rotation": {
@@ -166,7 +166,7 @@
 					"postprocess": {},
 					"viewports": {
 						"VP_Left": {
-							"camera": "DefaultViewPoint",
+							"camera": "SIRV_ViewPoint",
 							"bufferRatio": 1,
 							"gPUIndex": -1,
 							"allowCrossGPUTransfer": false,
@@ -194,7 +194,7 @@
 							}
 						},
 						"VP_Center": {
-							"camera": "DefaultViewPoint",
+							"camera": "SIRV_ViewPoint",
 							"bufferRatio": 1,
 							"gPUIndex": -1,
 							"allowCrossGPUTransfer": false,
@@ -222,7 +222,7 @@
 							}
 						},
 						"VP_Right": {
-							"camera": "DefaultViewPoint",
+							"camera": "SIRV_ViewPoint",
 							"bufferRatio": 1,
 							"gPUIndex": -1,
 							"allowCrossGPUTransfer": false,

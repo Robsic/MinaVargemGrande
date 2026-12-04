@@ -11,7 +11,7 @@ import os
 def _make_viewport(vp_name: str, screen_id: str, x_offset: int, width: int, height: int) -> dict:
     """Cria a definição de um viewport nDisplay associado a uma tela física."""
     return {
-        "camera": "DefaultViewPoint",
+        "camera": "SIRV_ViewPoint",
         "bufferRatio": 1,
         "gPUIndex": -1,
         "allowCrossGPUTransfer": False,
@@ -48,6 +48,7 @@ def build_ndisplay_config(
     eye_dist_cm: float,
     angle_deg: float,
     bezel_cm: float,
+    screen_z_cm: float = 0.0,
     win_x: int,
     win_y: int,
     vp_w: int,
@@ -75,17 +76,17 @@ def build_ndisplay_config(
                     },
                     "hinge_left": {
                         "parentId": "rig_origin",
-                        "location": {"x": eye_dist_cm, "y": -half_span, "z": 0.0},
+                        "location": {"x": eye_dist_cm, "y": -half_span, "z": screen_z_cm},
                         "rotation": {"pitch": 0.0, "yaw": -angle_deg, "roll": 0.0},
                     },
                     "hinge_right": {
                         "parentId": "rig_origin",
-                        "location": {"x": eye_dist_cm, "y": half_span, "z": 0.0},
+                        "location": {"x": eye_dist_cm, "y": half_span, "z": screen_z_cm},
                         "rotation": {"pitch": 0.0, "yaw": angle_deg, "roll": 0.0},
                     },
                 },
                 "cameras": {
-                    "DefaultViewPoint": {
+                    "SIRV_ViewPoint": {
                         "interpupillaryDistance": 6.4,
                         "swapEyes": False,
                         "stereoOffset": "none",
@@ -98,7 +99,7 @@ def build_ndisplay_config(
                     "screen_center": {
                         "size": {"width": tv_width_cm, "height": tv_height_cm},
                         "parentId": "rig_origin",
-                        "location": {"x": eye_dist_cm, "y": 0.0, "z": 0.0},
+                        "location": {"x": eye_dist_cm, "y": 0.0, "z": screen_z_cm},
                         "rotation": {"pitch": 0.0, "yaw": 0.0, "roll": 0.0},
                     },
                     "screen_left": {
@@ -183,11 +184,12 @@ def build_ndisplay_config(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Gera arquivos .ndisplay do SIRV (DevPreview e Lab 3 TVs).")
-    parser.add_argument("--tv-width", type=float, default=121.8, help="Largura física ativa de cada TV em cm (padrão: 121.8).")
-    parser.add_argument("--tv-height", type=float, default=68.5, help="Altura física ativa de cada TV em cm (padrão: 68.5).")
-    parser.add_argument("--eye-dist", type=float, default=120.0, help="Distância dos olhos do operador à TV central em cm (padrão: 120.0).")
-    parser.add_argument("--angle", type=float, default=45.0, help="Ângulo das TVs laterais em graus (padrão: 45.0).")
-    parser.add_argument("--bezel", type=float, default=1.5, help="Largura da borda (bezel) entre TVs em cm (padrão: 1.5).")
+    parser.add_argument("--tv-width", type=float, default=132.8, help="Largura física ativa de cada TV em cm (padrão: 132.8).")
+    parser.add_argument("--tv-height", type=float, default=74.7, help="Altura física ativa de cada TV em cm (padrão: 74.7).")
+    parser.add_argument("--eye-dist", type=float, default=115.0, help="Distância dos olhos do operador à TV central em cm (padrão: 115.0).")
+    parser.add_argument("--angle", type=float, default=70.2, help="Ângulo das TVs laterais em graus (padrão: 70.2).")
+    parser.add_argument("--bezel", type=float, default=1.35, help="Largura da borda (bezel) entre TVs em cm (padrão: 1.35).")
+    parser.add_argument("--screen-z", type=float, default=0.0, help="Altura do centro das TVs acima dos olhos do operador em cm (padrão: 0.0).")
 
     parser.add_argument("--lab-win-x", type=int, default=1920, help="Posição X da janela no lab (padrão: 1920).")
     parser.add_argument("--lab-win-y", type=int, default=0, help="Posição Y da janela no lab (padrão: 0).")
@@ -215,6 +217,7 @@ def main() -> None:
             eye_dist_cm=args.eye_dist,
             angle_deg=args.angle,
             bezel_cm=args.bezel,
+            screen_z_cm=args.screen_z,
             win_x=args.dev_win_x,
             win_y=args.dev_win_y,
             vp_w=args.dev_vp_w,
@@ -227,6 +230,7 @@ def main() -> None:
             eye_dist_cm=args.eye_dist,
             angle_deg=args.angle,
             bezel_cm=args.bezel,
+            screen_z_cm=args.screen_z,
             win_x=args.lab_win_x,
             win_y=args.lab_win_y,
             vp_w=args.lab_tv_w,

@@ -137,6 +137,7 @@ PY
     "-dc_cluster"
     "-dc_cfg=${cfg_file}"
     "-dc_node=Node_3TV"
+    "-dc_dev_mono"
     "-nosplash"
     "-fixedseed"
     "-NoVerifyGC"
@@ -151,6 +152,10 @@ PY
     "ResY=${res_y}"
     "Log=${LOG_NAME}"
   )
+
+  if [[ -n "${DISPLAY:-}" && -f "${script_dir}/span_ndisplay_window.py" ]]; then
+    python3 "${script_dir}/span_ndisplay_window.py" "$$" "${win_x}" "${win_y}" "${res_x}" "${res_y}" &
+  fi
 
   if [[ -n "${packaged_bin}" ]]; then
     if [[ ! -x "${packaged_bin}" ]]; then
